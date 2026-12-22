@@ -612,9 +612,9 @@ with left:
     uploaded_file = st.file_uploader(
         "Choose a PDF or TXT document",
         type=["pdf", "txt"],
-        help="Upload a text-based PDF or TXT file. Maximum size: 15 MB."
+        help="Upload a text-based PDF or TXT file. Maximum size: 200 MB."
     )
-    st.caption("Supported formats: PDF · TXT  |  Maximum file size: 15 MB")
+    st.caption("Supported formats: PDF · TXT  |  Maximum file size: 200 MB")
 
 with right:
     st.markdown("#### What will be checked?")
@@ -633,8 +633,8 @@ if uploaded_file:
 
     st.success(f"Document loaded: {uploaded_file.name}")
 
-    if uploaded_file.size > 15 * 1024 * 1024:
-        st.error("File exceeds the 15 MB upload limit.")
+    if uploaded_file.size > 200 * 1024 * 1024:
+        st.error("File exceeds the 200 MB upload limit.")
         st.stop()
 
     if st.button("🔍 Analyze PRD", use_container_width=True):
